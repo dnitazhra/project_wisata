@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kritik & Saran - Wisata Jakarta</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="footer.css">
+    <style>
+        /* =============================================
+           KRITIK & SARAN PAGE STYLES
+           ============================================= */
+
+        .kritik-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 3rem 2rem;
+        }
+
+        .kritik-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        .kritik-header h1 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .kritik-header p {
+            font-size: 1.1rem;
+            color: #666;
+            line-height: 1.6;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* =============================================
+           KRITIK CONTAINER
+           ============================================= */
+        .kritik-container {
+            max-width: 600px;
+            margin: 0 auto;
+            animation: slideUp 0.6s ease-out 0.1s both;
+        }
+
+        .kritik-form {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+            transition: all 0.3s ease;
+        }
+
+        .kritik-form:hover {
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            transform: translateY(-2px);
+        }
+
+        /* =============================================
+           FORM GROUP STYLING
+           ============================================= */
+        .form-group {
+            margin-bottom: 2rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-group label::before {
+            content: '';
+            display: inline-block;
+            width: 3px;
+            height: 3px;
+            background: #667eea;
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .form-group:focus-within label::before {
+            opacity: 1;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            background: #fafafa;
+            color: #333;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #aaa;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        /* =============================================
+           SUBMIT BUTTON
+           ============================================= */
+        .btn-submit {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+        }
+
+        .btn-submit:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-submit i {
+            font-size: 1.1rem;
+        }
+
+        /* =============================================
+           ALERT MESSAGES
+           ============================================= */
+        .alert-message {
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            animation: slideDown 0.4s ease-out;
+            font-weight: 500;
+        }
+
+        .alert-message.success {
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+            color: #155e75;
+            border-left: 4px solid #0369a1;
+        }
+
+        .alert-message.error {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: #7c2d12;
+            border-left: 4px solid #ea580c;
+        }
+
+        .alert-message i {
+            font-size: 1.3rem;
+        }
+
+        /* =============================================
+           FORM INFO BOX
+           ============================================= */
+        .form-info-box {
+            background: #f0f4ff;
+            border: 2px solid #e0e8ff;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .form-info-box i {
+            font-size: 1.5rem;
+            color: #667eea;
+            min-width: 25px;
+            margin-top: 0.3rem;
+        }
+
+        .form-info-box p {
+            color: #667eea;
+            margin: 0;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* =============================================
+           ANIMATIONS
+           ============================================= */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        /* =============================================
+           RESPONSIVE DESIGN
+           ============================================= */
+        @media (max-width: 768px) {
+            .kritik-page {
+                padding: 2rem 1rem;
+            }
+
+            .kritik-header h1 {
+                font-size: 2rem;
+            }
+
+            .kritik-header p {
+                font-size: 1rem;
+            }
+
+            .kritik-form {
+                padding: 2rem 1.5rem;
+            }
+
+            .form-group label {
+                font-size: 0.95rem;
+            }
+
+            .btn-submit {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .kritik-page {
+                padding: 1.5rem 1rem;
+            }
+
+            .kritik-header h1 {
+                font-size: 1.5rem;
+            }
+
+            .kritik-header p {
+                font-size: 0.9rem;
+            }
+
+            .kritik-form {
+                padding: 1.5rem 1rem;
+            }
+
+            .form-group {
+                margin-bottom: 1.5rem;
+            }
+
+            .form-info-box {
+                padding: 1rem;
+                flex-direction: column;
+            }
+
+            .form-info-box i {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav id="navbar" class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-buttons-left">
+                <!-- Button Login DINAMIS -->
+                <button class="btn btn-login" onclick="handleLoginClick()" title="Klik untuk login/logout">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+            </div>
+
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a href="wisata.html" class="nav-link dropdown-toggle">
+                        <i class="fas fa-globe"></i> Wisata
+                    </a>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a href="favorit.html" class="nav-link dropdown-toggle">
+                        <i class="fas fa-heart"></i> Favorit
+                    </a>
+                </li>
+            </ul>
+
+            <div class="navbar-buttons-right">
+                <a href="kritik_dan_saran.html" class="btn btn-contact">
+                    <i class="fas fa-envelope"></i> Contact
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main id="content" class="kritik-page">
+        <!-- Page Header -->
+        <div class="kritik-header">
+            <h1>
+                <i class="fas fa-comments" style="color: #667eea;"></i> Kritik & Saran
+            </h1>
+            <p>Kami sangat menghargai masukan Anda untuk terus meningkatkan kualitas layanan kami</p>
+        </div>
+
+        <!-- Form Container -->
+        <div class="kritik-container">
+            <!-- Alert Message (hidden by default) -->
+            <div id="alertBox" class="alert-message" style="display: none;"></div>
+
+            <!-- Form Info Box -->
+            <div class="form-info-box">
+                <i class="fas fa-lightbulb"></i>
+                <p>
+                    Bantuan Anda sangat berharga bagi kami. Silakan bagikan pengalaman, saran, atau masalah yang Anda temui saat menggunakan platform wisata kami.
+                </p>
+            </div>
+
+            <!-- Kritik Form -->
+            <form id="kritikForm" class="kritik-form">
+                <div class="form-group">
+                    <label for="nama">
+                        <i class="fas fa-user"></i> Nama Lengkap
+                    </label>
+                    <input 
+                        type="text" 
+                        id="nama" 
+                        name="nama"
+                        placeholder="Masukkan nama Anda" 
+                        required
+                        autocomplete="name"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">
+                        <i class="fas fa-envelope"></i> Email
+                    </label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email"
+                        placeholder="Masukkan email Anda" 
+                        required
+                        autocomplete="email"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="kritik">
+                        <i class="fas fa-pen-fancy"></i> Kritik & Saran
+                    </label>
+                    <textarea 
+                        id="kritik" 
+                        name="kritik"
+                        placeholder="Masukkan kritik atau saran Anda dengan detail..." 
+                        required
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-submit">
+                    <i class="fas fa-paper-plane"></i> Kirim Feedback
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <script src="data.js"></script>
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+
+    <script>
+        // ✅ HANDLE LOGIN BUTTON CLICK
+        function handleLoginClick() {
+            if (isUserLoggedIn()) {
+                // Jika sudah login, tampil confirm dialog
+                if (confirm(`👤 ${getCurrentUser().username} (${getCurrentUser().role})\n\nApakah Anda ingin logout?`)) {
+                    logout();
+                    location.reload();
+                }
+            } else {
+                // Jika belum login, redirect ke login.html
+                window.location.href = 'login.html';
+            }
+        }
+
+        // ✅ UPDATE NAVBAR LOGIN STATUS
+        document.addEventListener('DOMContentLoaded', function() {
+            updateNavbarLoginStatus();
+
+            // Form submission
+            const kritikForm = document.getElementById('kritikForm');
+            if (kritikForm) {
+                kritikForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const nama = document.getElementById('nama').value.trim();
+                    const email = document.getElementById('email').value.trim();
+                    const kritik = document.getElementById('kritik').value.trim();
+                    
+                    // Validasi input
+                    if (!nama || !email || !kritik) {
+                        showKritikAlert('❌ Semua field harus diisi!', 'error');
+                        return;
+                    }
+
+                    // Validasi email format
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(email)) {
+                        showKritikAlert('❌ Format email tidak valid!', 'error');
+                        return;
+                    }
+
+                    // Validasi minimal karakter
+                    if (kritik.length < 10) {
+                        showKritikAlert('❌ Kritik/saran minimal 10 karakter!', 'error');
+                        return;
+                    }
+                    
+                    // Simpan ke localStorage (simulasi)
+                    let kritikList = JSON.parse(localStorage.getItem('kritikList')) || [];
+                    kritikList.push({
+                        nama,
+                        email,
+                        kritik,
+                        tanggal: new Date().toLocaleString('id-ID')
+                    });
+                    localStorage.setItem('kritikList', JSON.stringify(kritikList));
+                    
+                    // Tampil pesan sukses
+                    showKritikAlert('✅ Terima kasih! Kritik dan saran Anda telah kami terima.', 'success');
+                    
+                    // Reset form
+                    kritikForm.reset();
+
+                    // Auto hide alert setelah 4 detik
+                    setTimeout(() => {
+                        const alertBox = document.getElementById('alertBox');
+                        alertBox.style.display = 'none';
+                    }, 4000);
+                });
+            }
+        });
+
+        // ✅ SHOW KRITIK ALERT
+        function showKritikAlert(message, type = 'error') {
+            const alertBox = document.getElementById('alertBox');
+            
+            if (type === 'success') {
+                alertBox.innerHTML = `
+                    <i class="fas fa-check-circle"></i>
+                    <span>${message}</span>
+                `;
+                alertBox.className = 'alert-message success';
+            } else {
+                alertBox.innerHTML = `
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span>${message}</span>
+                `;
+                alertBox.className = 'alert-message error';
+            }
+            
+            alertBox.style.display = 'flex';
+        }
+    </script>
+
+
+
+<!-- ========================= FOOTER ========================= -->
+<footer class="login-page-footer">
+    <div class="footer-container">
+
+        <div class="footer-content">
+            <!-- Tentang Kami -->
+            <div class="footer-section">
+                <h3>Tentang Kami</h3>
+                <p>
+                    Website informasi pariwisata ini dibuat sebagai media edukasi dan referensi wisata terbaik
+                    untuk semua pengguna.
+                </p>
+            </div>
+
+            <!-- Navigasi -->
+            <div class="footer-section">
+                <h3>Navigasi</h3>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="wisata.html"><i class="fas fa-globe"></i> Wisata</a></li>
+                    <li><a href="favorit.html"><i class="fas fa-heart"></i> Favorit</a></li>
+                    <li><a href="kritik_dan_saran.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Kontak -->
+            <div class="footer-section">
+                <h3>Kontak Kami</h3>
+                <ul>
+                    <li><i class="fas fa-phone"></i> +62 812-3456-7890</li>
+                    <li><i class="fas fa-envelope"></i> info@pariwisataku.com</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Jakarta, Indonesia</li>
+                </ul>
+            </div>
+
+            <!-- Sosial Media -->
+            <div class="footer-section">
+                <h3>Ikuti Kami</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-divider"></div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 PariwisataKu. Semua Hak Dilindungi.</p>
+            <div class="footer-bottom-links">
+                <a href="#">Kebijakan Privasi</a>
+                <a href="#">Syarat & Ketentuan</a>
+            </div>
+        </div>
+
+    </div>
+</footer>
+<!-- ====================== END FOOTER ======================== -->
+
+
+</body>
+
+</html>

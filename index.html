@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Wisata Jakarta</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="footer.css">
+</head>
+<body>
+    <nav id="navbar" class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-buttons-left">
+                <!-- Button Login DINAMIS -->
+                <button class="btn btn-login" onclick="handleLoginClick()" title="Klik untuk login/logout">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+            </div>
+
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a href="wisata.html" class="nav-link dropdown-toggle">
+                        <i class="fas fa-globe"></i> Wisata
+                    </a>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a href="favorit.html" class="nav-link dropdown-toggle">
+                        <i class="fas fa-heart"></i> Favorit
+                    </a>
+                </li>
+            </ul>
+
+            <div class="navbar-buttons-right">
+                <a href="kritik_dan_saran.html" class="btn btn-contact">
+                    <i class="fas fa-envelope"></i> Contact
+                </a>
+            </div>
+        </div>
+    </nav>
+    
+    <main id="content" class="hero-section">
+        <div class="hero-content">
+            <h1>PARIWISATA DI JAKARTA</h1>
+            
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Cari destinasi wisata..." class="search-bar">
+            </div>
+            
+            <a href="wisata.html" class="btn btn-explore">
+                <i class="fas fa-compass"></i> Explore Now
+            </a>
+        </div>
+    </main>
+
+    <script src="data.js"></script>
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+
+
+    
+<!-- ========================= FOOTER ========================= -->
+<footer class="login-page-footer">
+    <div class="footer-container">
+
+        <div class="footer-content">
+            <!-- Tentang Kami -->
+            <div class="footer-section">
+                <h3>Tentang Kami</h3>
+                <p>
+                    Website informasi pariwisata ini dibuat sebagai media edukasi dan referensi wisata terbaik
+                    untuk semua pengguna.
+                </p>
+            </div>
+
+            <!-- Navigasi -->
+            <div class="footer-section">
+                <h3>Navigasi</h3>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="wisata.html"><i class="fas fa-globe"></i> Wisata</a></li>
+                    <li><a href="favorit.html"><i class="fas fa-heart"></i> Favorit</a></li>
+                    <li><a href="kritik_dan_saran.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Kontak -->
+            <div class="footer-section">
+                <h3>Kontak Kami</h3>
+                <ul>
+                    <li><i class="fas fa-phone"></i> +62 812-3456-7890</li>
+                    <li><i class="fas fa-envelope"></i> info@pariwisataku.com</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Jakarta, Indonesia</li>
+                </ul>
+            </div>
+
+            <!-- Sosial Media -->
+            <div class="footer-section">
+                <h3>Ikuti Kami</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-divider"></div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 PariwisataKu. Semua Hak Dilindungi.</p>
+            <div class="footer-bottom-links">
+                <a href="#">Kebijakan Privasi</a>
+                <a href="#">Syarat & Ketentuan</a>
+            </div>
+        </div>
+
+    </div>
+</footer>
+<!-- ====================== END FOOTER ======================== -->
+
+
+</body>
+</html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wisata - Destinasi Wisata</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="footer.css">
+</head>
+<body>
+    <nav id="navbar" class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-buttons-left">
+                <!-- Button Login DINAMIS -->
+                <button class="btn btn-login" onclick="handleLoginClick()" title="Klik untuk login/logout">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+            </div>
+
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a href="wisata.html" class="nav-link dropdown-toggle">
+                        <i class="fas fa-globe"></i> Wisata
+                    </a>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a href="favorit.html" class="nav-link dropdown-toggle">
+                        <i class="fas fa-heart"></i> Favorit
+                    </a>
+                </li>
+            </ul>
+
+            <div class="navbar-buttons-right">
+                <button class="btn btn-contact" onclick="goToContact()">
+                    <i class="fas fa-envelope"></i> Contact
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <main id="content" class="page-section">
+        <div class="page-header">
+            <h1>Destinasi Wisata Jakarta</h1>
+            <p>Jelajahi keindahan dan keunikan berbagai destinasi wisata di Jakarta</p>
+        </div>
+
+        <div class="filter-container">
+            <div class="search-bar-wrapper">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Cari destinasi..." class="search-bar">
+            </div>
+        </div>
+
+        <div class="wisata-grid">
+            <!-- Kartu Wisata 1 -->
+            <div class="wisata-card" data-category="culture">
+                <div class="card-content">
+                    <h3>Jakarta Aquarium </h3>
+                    
+                    <div class="card-image-wrapper">
+                        <img src="./assets/wisata1.png" alt="Jakarta Aquarium" class="card-image-circle">
+                    </div>
+                    
+                    <div class="card-footer">
+                        <a href="detail_aquarium.html" class="btn btn-detail">
+                            <i class="fas fa-info-circle"></i> Detail
+                        </a>
+                        <button class="btn btn-favorite">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kartu Wisata 2 -->
+            <div class="wisata-card" data-category="culture">
+                <div class="card-content">
+                    <h3>Monumen Nasional</h3>
+                    
+                    <div class="card-image-wrapper">
+                        <img src="./assets/wisata2.png" alt="Monumen Nasional" class="card-image-circle">
+                    </div>
+                    
+                    <div class="card-footer">
+                        <a href="detail_monumen_nasional.html" class="btn btn-detail">
+                            <i class="fas fa-info-circle"></i> Detail
+                        </a>
+                        <button class="btn btn-favorite">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kartu Wisata 3 -->
+            <div class="wisata-card" data-category="beach">
+                <div class="card-content">
+                    <h3>Trans Studio</h3>
+                    
+                    <div class="card-image-wrapper">
+                        <img src="./assets/wisata3.png" alt="Trans Studio" class="card-image-circle">
+                    </div>
+                    
+                    <div class="card-footer">
+                        <a href="detail_transtudio.html" class="btn btn-detail">
+                            <i class="fas fa-info-circle"></i> Detail
+                        </a>
+                        <button class="btn btn-favorite">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <script src="data.js"></script>
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+
+    <script>
+        // ✅ HANDLE LOGIN BUTTON CLICK
+        function handleLoginClick() {
+            if (isUserLoggedIn()) {
+                // Jika sudah login, tampil confirm dialog
+                if (confirm('Apakah Anda ingin logout?')) {
+                    logout();
+                    location.reload();
+                }
+            } else {
+                // Jika belum login, redirect ke login.html
+                window.location.href = 'login.html';
+            }
+        }
+
+        function goToContact() {
+            window.location.href = 'kritik_dan_saran.html';
+        }
+
+        // Sistem Favorit dengan LocalStorage
+        document.addEventListener('DOMContentLoaded', function() {
+            // Update navbar login status
+            updateNavbarLoginStatus();
+
+            const favoriteButtons = document.querySelectorAll('.btn-favorite');
+            const wisataCards = document.querySelectorAll('.wisata-card');
+            
+            // Data wisata
+            const wisataData = {
+                'Jakarta Aquarium': {
+                    title: 'Jakarta Aquarium',
+                    location: 'Ancol, Jakarta Utara',
+                    price: 'Rp350.000 – Rp450.000',
+                    image: './assets/wisata1.png',
+                    link: 'detail_aquarium.html'
+                },
+                'Monumen Nasional': {
+                    title: 'Monumen Nasional',
+                    location: 'Jakarta Pusat, DKI Jakarta',
+                    price: 'Rp30.000 – Rp50.000',
+                    image: './assets/wisata2.png',
+                    link: 'detail_monumen_nasional.html'
+                },
+                'Trans Studio': {
+                    title: 'Trans Studio',
+                    location: 'Cibubur, Jawa Barat',
+                    price: 'Rp200.000 – Rp300.000',
+                    image: './assets/wisata3.png',
+                    link: 'detail_transtudio.html'
+                }
+            };
+
+            // Load favorit dari LocalStorage saat halaman dibuka
+            loadFavorites();
+
+            // Event listener untuk setiap tombol favorit
+            favoriteButtons.forEach((button, index) => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // ✅ CEK LOGIN STATUS TERLEBIH DAHULU
+                    if (!isUserLoggedIn()) {
+                        showLoginAlert();
+                        return;
+                    }
+                    
+                    const card = this.closest('.wisata-card');
+                    const title = card.querySelector('h3').textContent.trim();
+                    const isFavorited = this.querySelector('i').classList.contains('fas');
+                    
+                    if (!isFavorited) {
+                        // Tambah ke favorit
+                        addToFavorite(title, wisataData[title]);
+                        this.querySelector('i').classList.remove('far');
+                        this.querySelector('i').classList.add('fas');
+                        
+                        // Tampil success message
+                        showFavoritesNotif(`✅ ${title} ditambahkan ke favorit!`, 'success');
+                    } else {
+                        // Hapus dari favorit
+                        removeFromFavorite(title);
+                        this.querySelector('i').classList.remove('fas');
+                        this.querySelector('i').classList.add('far');
+                        
+                        // Tampil success message
+                        showFavoritesNotif(`❌ ${title} dihapus dari favorit!`, 'success');
+                    }
+                });
+            });
+
+            function loadFavorites() {
+                // Hanya load jika user login
+                if (!isUserLoggedIn()) {
+                    return;
+                }
+                
+                const favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+                favoriteButtons.forEach((button) => {
+                    const card = button.closest('.wisata-card');
+                    const title = card.querySelector('h3').textContent.trim();
+                    
+                    if (favorites.some(fav => fav.title === title)) {
+                        button.querySelector('i').classList.remove('far');
+                        button.querySelector('i').classList.add('fas');
+                    }
+                });
+            }
+
+            function addToFavorite(title, data) {
+                let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+                
+                // Cek apakah sudah ada
+                if (!favorites.some(fav => fav.title === title)) {
+                    const completeData = {
+                        title: data.title || title,
+                        location: data.location || 'Lokasi tidak tersedia',
+                        price: data.price || 'Harga tidak tersedia',
+                        image: data.image || './assets/default.png',
+                        link: data.link || '#'
+                    };
+                    favorites.push(completeData);
+                    localStorage.setItem('favorites', JSON.stringify(favorites));
+                    console.log(`${title} ditambahkan ke favorit`);
+                }
+            }
+
+            function removeFromFavorite(title) {
+                let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+                favorites = favorites.filter(fav => fav.title !== title);
+                localStorage.setItem('favorites', JSON.stringify(favorites));
+                console.log(`${title} dihapus dari favorit`);
+            }
+
+            // ✅ NOTIFIKASI LOGIN REQUIRED
+            function showLoginAlert() {
+                const alertBox = document.createElement('div');
+                alertBox.className = 'login-alert-modal';
+                alertBox.innerHTML = `
+                    <div class="login-alert-content">
+                        <i class="fas fa-lock"></i>
+                        <h2>Login Diperlukan</h2>
+                        <p>Silakan login terlebih dahulu untuk menambahkan wisata ke favorit.</p>
+                        <div class="login-alert-buttons">
+                            <button class="btn btn-login-now" onclick="window.location.href='login.html'">
+                                <i class="fas fa-sign-in-alt"></i> Login Sekarang
+                            </button>
+                            <button class="btn btn-cancel-modal" onclick="this.closest('.login-alert-modal').remove()">
+                                Batal
+                            </button>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(alertBox);
+            }
+
+            // ✅ NOTIFIKASI FAVORIT BERHASIL
+            function showFavoritesNotif(message, type) {
+                const notif = document.createElement('div');
+                notif.className = `favorites-notif ${type}`;
+                notif.innerHTML = `
+                    <p>${message}</p>
+                `;
+                document.body.appendChild(notif);
+                
+                // Auto remove setelah 3 detik
+                setTimeout(() => {
+                    notif.remove();
+                }, 3000);
+            }
+        });
+    </script>
+<!-- ========================= FOOTER ========================= -->
+<footer class="login-page-footer">
+    <div class="footer-container">
+
+        <div class="footer-content">
+            <!-- Tentang Kami -->
+            <div class="footer-section">
+                <h3>Tentang Kami</h3>
+                <p>
+                    Website informasi pariwisata ini dibuat sebagai media edukasi dan referensi wisata terbaik
+                    untuk semua pengguna.
+                </p>
+            </div>
+
+            <!-- Navigasi -->
+            <div class="footer-section">
+                <h3>Navigasi</h3>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="wisata.html"><i class="fas fa-globe"></i> Wisata</a></li>
+                    <li><a href="favorit.html"><i class="fas fa-heart"></i> Favorit</a></li>
+                    <li><a href="kritik_dan_saran.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Kontak -->
+            <div class="footer-section">
+                <h3>Kontak Kami</h3>
+                <ul>
+                    <li><i class="fas fa-phone"></i> +62 812-3456-7890</li>
+                    <li><i class="fas fa-envelope"></i> info@pariwisataku.com</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Jakarta, Indonesia</li>
+                </ul>
+            </div>
+
+            <!-- Sosial Media -->
+            <div class="footer-section">
+                <h3>Ikuti Kami</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-divider"></div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 PariwisataKu. Semua Hak Dilindungi.</p>
+            <div class="footer-bottom-links">
+                <a href="#">Kebijakan Privasi</a>
+                <a href="#">Syarat & Ketentuan</a>
+            </div>
+        </div>
+
+    </div>
+</footer>
+<!-- ====================== END FOOTER ======================== -->
+
+
+</body>
+</html>
